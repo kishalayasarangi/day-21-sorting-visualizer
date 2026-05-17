@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sorting Visualizer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="app-title">Sorting Visualizer</h1>
+    <p class="subtitle">Watch algorithms sort in real time</p>
+
+    <!-- CONTROLS -->
+    <div class="controls-card">
+      <div class="control-row">
+        <div class="control-group">
+          <label>Algorithm</label>
+          <div class="algo-btns">
+            <button class="algo-btn active" id="btn-bubble" onclick="selectAlgo('bubble', this)">Bubble Sort</button>
+            <button class="algo-btn" id="btn-merge" onclick="selectAlgo('merge', this)">Merge Sort</button>
+            <button class="algo-btn" id="btn-selection" onclick="selectAlgo('selection', this)">Selection Sort</button>
+            <button class="algo-btn" id="btn-insertion" onclick="selectAlgo('insertion', this)">Insertion Sort</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-group">
+          <label>Array Size: <span id="sizeVal">40</span></label>
+          <input type="range" id="sizeSlider" min="10" max="80" value="40" oninput="updateSize()"/>
+        </div>
+        <div class="slider-group">
+          <label>Speed: <span id="speedVal">Medium</span></label>
+          <input type="range" id="speedSlider" min="1" max="5" value="3" oninput="updateSpeed()"/>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-generate" onclick="generateArray()">↺ New Array</button>
+        <button class="btn-sort" id="sortBtn" onclick="startSort()">▶ Sort</button>
+        <button class="btn-stop" id="stopBtn" onclick="stopSort()" disabled>■ Stop</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <span id="comparisons">0</span>
+        <label>Comparisons</label>
+      </div>
+      <div class="stat-box">
+        <span id="swaps">0</span>
+        <label>Swaps</label>
+      </div>
+      <div class="stat-box">
+        <span id="timeElapsed">0ms</span>
+        <label>Time</label>
+      </div>
+      <div class="stat-box">
+        <span id="complexity">O(n²)</span>
+        <label>Complexity</label>
+      </div>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="legend">
+      <span class="legend-item"><span class="dot default"></span>Unsorted</span>
+      <span class="legend-item"><span class="dot comparing"></span>Comparing</span>
+      <span class="legend-item"><span class="dot swapping"></span>Swapping</span>
+      <span class="legend-item"><span class="dot sorted"></span>Sorted</span>
+    </div>
+
+    <!-- VISUALIZER -->
+    <div class="visualizer" id="visualizer"></div>
+
+    <!-- ALGO INFO -->
+    <div class="algo-info" id="algoInfo"></div>
+
+  </div>
+
+  <footer>Day 21 of 120 · Kishalaya Sarangi · NIT Rourkela</footer>
+  <script src="script.js"></script>
+</body>
+</html>
